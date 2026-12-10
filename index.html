@@ -61,11 +61,11 @@ button{font:inherit;color:inherit}
 .cake.gone{animation:fade .6s forwards}
 .cake h2{margin:0;font:700 clamp(32px,9vw,46px)/1.1 Caveat,cursive}
 .cake .hint{margin:0;color:#ffc2cd;animation:beat 1.6s ease-in-out infinite}
-.cbox{position:relative;width:min(300px,78vw);aspect-ratio:300/240;margin-top:70px}
+.cbox{position:relative;width:min(330px,86vw);aspect-ratio:320/300;margin-top:10px}
 .half{position:absolute;inset:0;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
 .half.l{clip-path:inset(-60% 50% 0 -10%)}.half.r{clip-path:inset(-60% -10% 0 50%)}
-.split .half.l{transform:translateX(-16px) rotate(-4deg)}.split .half.r{transform:translateX(16px) rotate(4deg)}
-.half svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.split .half.l{transform:translateX(-12px) rotate(-1.5deg)}.split .half.r{transform:translateX(12px) rotate(1.5deg)}
+.stand{position:absolute;inset:0}.stand svg,.half svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
 .candles{position:absolute;left:0;right:0;bottom:66%;display:flex;justify-content:center;gap:4px}
 .num{position:relative;font:900 clamp(56px,17vw,74px)/.9 Nunito,system-ui,sans-serif;background:repeating-linear-gradient(-45deg,#fff 0 7px,#c9ced4 7px 14px);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #8a9098;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
 .num::before{content:"";position:absolute;left:50%;top:-12px;width:2px;height:12px;margin-left:-1px;background:#333}
@@ -75,7 +75,12 @@ button{font:inherit;color:inherit}
 .smoke{position:absolute;left:50%;top:-30px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:rgba(220,220,225,.7);opacity:0}
 .blown .smoke{animation:smoke 1.4s ease-out forwards}
 @keyframes smoke{0%{opacity:.8;transform:none}100%{opacity:0;transform:translate(-10px,-70px) scale(3.2)}}
-.knife{position:absolute;left:50%;top:-95%;width:44px;margin-left:-22px;opacity:0;z-index:2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .16s ease-in-out infinite alternate;transition:opacity .25s,transform .25s}
+.gl{transition:opacity .3s}
+.blown .fl{animation:none;transform:scale(0);opacity:0}.blown .gl{opacity:0}
+.sm{opacity:0;transform-box:fill-box;transform-origin:center}
+.blown .sm{animation:smoke 1.6s ease-out forwards}
+.knife{position:absolute;left:50%;top:-70%;width:46px;margin-left:-23px;opacity:0;z-index:2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 .cut .knife{animation:knife 1s ease-in-out forwards}
 .queen{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .6s}
 .queen .qimg{width:min(250px,64vw);aspect-ratio:3/4;border-radius:125px 125px 18px 18px;background:#fff center 22%/cover;border:5px solid #eef0f3;box-shadow:0 0 0 3px #9aa1aa,0 22px 44px rgba(0,0,0,.5);transform:perspective(700px) rotateY(95deg)}
@@ -94,7 +99,7 @@ button{font:inherit;color:inherit}
 </style>
 <section class="cake" id="cake" role="button" aria-label="Souffler les bougies">
   <h2 id="cakemsg">Souffle tes 25 bougies 🎂</h2>
-  <div class="cbox" id="cbox"><svg class="knife" viewBox="0 0 40 200" aria-hidden="true"><defs><linearGradient id="kb" x1="0" x2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#c3c8ce"/><stop offset="1" stop-color="#8b9199"/></linearGradient></defs><rect x="12" y="0" width="16" height="62" rx="6" fill="#3b2416"/><rect x="9" y="60" width="22" height="8" rx="3" fill="#9aa1aa"/><path d="M11 68H29V170Q29 196 20 200Q11 196 11 170Z" fill="url(#kb)"/></svg></div>
+  <div class="cbox" id="cbox"><svg class="knife" viewBox="0 0 44 240" aria-hidden="true"><defs><linearGradient id="kb" x1="0" x2="1"><stop offset="0" stop-color="#9aa1aa"/><stop offset=".35" stop-color="#f7f8fa"/><stop offset=".55" stop-color="#d5d9de"/><stop offset="1" stop-color="#7d838b"/></linearGradient><linearGradient id="kh" x1="0" x2="1"><stop offset="0" stop-color="#0d0d0f"/><stop offset=".4" stop-color="#3a3a40"/><stop offset="1" stop-color="#111"/></linearGradient></defs><rect x="11" y="0" width="22" height="80" rx="8" fill="url(#kh)"/><circle cx="22" cy="18" r="3" fill="#c3c8ce"/><circle cx="22" cy="40" r="3" fill="#c3c8ce"/><circle cx="22" cy="62" r="3" fill="#c3c8ce"/><rect x="9" y="78" width="26" height="10" rx="3" fill="url(#kb)"/><path d="M11 88H33V196Q33 228 14 238Q11 226 11 196Z" fill="url(#kb)"/><path d="M27 92V200" stroke="#fff" stroke-width="1.5" opacity=".7"/></svg></div>
   <p class="hint">Touche une fois pour souffler 🕯️</p>
   <figure class="queen" aria-hidden="true"><span class="crown">👑</span><div class="qimg"></div><figcaption>Happy birthday Maharani<span>🎂🙈👸🏽</span></figcaption></figure>
 </section>
@@ -269,8 +274,35 @@ button{font:inherit;color:inherit}
   function load(n,type){return files[n]||(files[n]=fetch(n+'.bin').then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
   const playBgm=()=>{started=true;if(!muted&&bgm.src){bgm.volume=.6;bgm.play().catch(()=>{})}};
 
-  const CAKE='<svg viewBox="0 0 300 240"><defs><linearGradient id="t1" x1="0" x2="1"><stop offset="0" stop-color="#f6d7de"/><stop offset=".5" stop-color="#fff4f6"/><stop offset="1" stop-color="#e9bcc7"/></linearGradient></defs><ellipse cx="150" cy="224" rx="142" ry="14" fill="#e7e8ec"/><rect x="38" y="140" width="224" height="84" rx="14" fill="url(#t1)"/><path d="M38 152Q38 140 52 140H248Q262 140 262 152V160Q252 170 244 160T224 162T204 158T184 166T164 158T144 164T124 158T104 166T84 158T64 164T44 160Z" fill="#b0102c"/><g fill="#fff">'+[...Array(12)].map((_,i)=>'<circle cx="'+(52+i*18)+'" cy="214" r="5"/>').join('')+'</g><rect x="74" y="78" width="152" height="66" rx="12" fill="url(#t1)"/><path d="M74 90Q74 78 86 78H214Q226 78 226 90V96Q218 106 210 96T192 100T174 94T156 104T138 94T120 102T102 94T84 100Z" fill="#b0102c"/>'+[...Array(5)].map((_,i)=>'<circle cx="'+(92+i*29)+'" cy="76" r="8" fill="#e11d48"/><path d="M'+(88+i*29)+' 69l4 3 4-3" stroke="#2f7a3b" stroke-width="2.5" fill="none"/>').join('')+'</svg><div class="candles"><span class="num">2<i class="flame"></i><i class="smoke"></i></span><span class="num">5<i class="flame"></i><i class="smoke"></i></span></div>';
-  function buildCake(){const b=$('cbox');['l','r'].forEach(x=>{const h=document.createElement('div');h.className='half '+x;h.innerHTML=CAKE;b.appendChild(h)})}
+  const CAKE=(ST)=>{
+    const cx=160,cy=118,R=118,ry=34,B=222;
+    const ell=(t,rx,ryy,yc)=>[cx+rx*Math.cos(t),yc+ryy*Math.sin(t)];
+    let cs=[];for(let i=0;i<25;i++){const t=i/25*Math.PI*2+.13;const [x,y]=ell(t,94,21,cy);cs.push({x,y})}
+    cs.sort((a,b)=>a.y-b.y);
+    const cols=['#ffffff','#ffd6e0','#e6e8ec'];
+    const cand=cs.map((p,i)=>{const h=30,w=5,x=p.x-w/2,y=p.y-h;return '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="1.6" fill="'+cols[i%3]+'"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="1.6" fill="url(#cs)"/><rect x="'+x+'" y="'+y+'" width="1.4" height="'+h+'" fill="#fff" opacity=".6"/><line x1="'+p.x+'" y1="'+y+'" x2="'+p.x+'" y2="'+(y-4)+'" stroke="#2b2b2b" stroke-width="1.1"/><circle class="gl" cx="'+p.x+'" cy="'+(y-10)+'" r="10" fill="url(#glow)"/><path class="fl" style="animation-delay:-'+(i*.07).toFixed(2)+'s" d="M'+p.x+' '+(y-18)+'C'+(p.x+4.2)+' '+(y-11)+' '+(p.x+3.6)+' '+(y-4)+' '+p.x+' '+(y-3)+'C'+(p.x-3.6)+' '+(y-4)+' '+(p.x-4.2)+' '+(y-11)+' '+p.x+' '+(y-18)+'Z" fill="url(#fg)"/><circle class="sm" cx="'+p.x+'" cy="'+(y-9)+'" r="3" fill="rgba(230,230,235,.85)"/></g>'}).join('');
+    const dl=[10,19,8,15,22,9,17,12,21,8,16,20,11,14];
+    const drips=dl.map((L,k)=>{const t=(k+.5)/dl.length*Math.PI;const [x,y]=ell(t,R-2,ry,cy);return '<rect x="'+(x-4.5)+'" y="'+(y-4)+'" width="9" height="'+(L+4)+'" rx="4.5" fill="url(#gz)"/><rect x="'+(x-2)+'" y="'+y+'" width="1.6" height="'+(L-4)+'" rx=".8" fill="#fff" opacity=".35"/>'}).join('');
+    let pearls='';for(let k=0;k<=22;k++){const t=k/22*Math.PI;const [x,y]=ell(t,R,ry,B);pearls+='<circle cx="'+x+'" cy="'+(y-3)+'" r="5.2" fill="url(#pl)"/>'}
+    let ros='';for(let k=0;k<18;k++){const t=k/18*Math.PI*2;const [x,y]=ell(t,R-6,ry-5,cy);if(Math.sin(t)<-.2)ros+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="url(#pl)"/>'}
+    return '<svg viewBox="0 0 320 300"><defs>'+
+      '<linearGradient id="sd" x1="0" x2="1"><stop offset="0" stop-color="#d9a6b3"/><stop offset=".2" stop-color="#f6dbe2"/><stop offset=".5" stop-color="#fff5f7"/><stop offset=".8" stop-color="#f3d2db"/><stop offset="1" stop-color="#cf96a5"/></linearGradient>'+
+      '<radialGradient id="gzt" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#ff5c7a"/><stop offset=".6" stop-color="#d1123a"/><stop offset="1" stop-color="#8f0f2c"/></radialGradient>'+
+      '<linearGradient id="gz" x1="0" x2="1"><stop offset="0" stop-color="#a30d2e"/><stop offset=".45" stop-color="#e11d48"/><stop offset="1" stop-color="#9f1239"/></linearGradient>'+
+      '<linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#8b9199"/><stop offset=".35" stop-color="#eef0f3"/><stop offset=".6" stop-color="#c3c8ce"/><stop offset="1" stop-color="#7b8189"/></linearGradient>'+
+      '<radialGradient id="pl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f1e6ea"/><stop offset="1" stop-color="#c9b4bb"/></radialGradient>'+
+      '<radialGradient id="fg" cx=".5" cy=".72" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff1a8"/><stop offset=".65" stop-color="#ffab2e"/><stop offset="1" stop-color="#ff6a00" stop-opacity=".6"/></radialGradient>'+
+      '<radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>'+
+      '<pattern id="cs" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="2.2" height="6" fill="#e11d48" opacity=".7"/></pattern>'+
+      '</defs>'+
+      (ST?'<path d="M132 248H188L200 288H120Z" fill="url(#st)"/><ellipse cx="160" cy="289" rx="62" ry="9" fill="url(#st)"/><ellipse cx="160" cy="232" rx="152" ry="40" fill="url(#st)"/><ellipse cx="160" cy="227" rx="146" ry="35" fill="#e9ecef"/>':
+      '<path d="M'+(cx-R)+' '+cy+'V'+B+'A'+R+' '+ry+' 0 0 0 '+(cx+R)+' '+B+'V'+cy+'Z" fill="url(#sd)"/>'+      '<text x="160" y="190" text-anchor="middle" font-family="Great Vibes,cursive" font-size="33" fill="#9f1239" stroke="#fff" stroke-width=".5">Happy Birthday</text>'+
+      '<text x="160" y="230" text-anchor="middle" font-family="Great Vibes,cursive" font-size="42" fill="#9f1239" stroke="#fff" stroke-width=".5">Sotta</text>'+
+      pearls+
+      '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+R+'" ry="'+ry+'" fill="url(#gzt)"/>'+drips+
+      '<ellipse cx="'+(cx-30)+'" cy="'+(cy-12)+'" rx="38" ry="7" fill="#fff" opacity=".18"/>'+ros+cand)+'</svg>';
+  };
+  function buildCake(){const b=$('cbox');const st=document.createElement('div');st.className='stand';st.innerHTML=CAKE(1);b.appendChild(st);['l','r'].forEach(x=>{const h=document.createElement('div');h.className='half '+x;h.innerHTML=CAKE(0);b.appendChild(h)})}
   function rain(kind,count,span){const cols=['#e11d48','#ffffff','#c9ced4','#ff8fa3','#9aa1aa'];for(let i=0;i<count;i++)setTimeout(()=>{const el=document.createElement(kind==='rose'&&Math.random()<.4?'span':'i');if(el.tagName==='SPAN'){el.textContent='🌹';el.style.fontSize=(18+Math.random()*16)+'px'}else{el.className=kind==='rose'?'petal':'conf';if(kind!=='rose')el.style.background=cols[i%cols.length];el.style.transform='rotate('+Math.random()*360+'deg)'}el.classList.add('fall');el.style.left=Math.random()*100+'vw';el.style.setProperty('--dx',(Math.random()*120-60)+'px');el.style.setProperty('--r',(Math.random()*720-360)+'deg');el.style.animationDuration=(kind==='rose'?5+Math.random()*4:2.5+Math.random()*2)+'s';el.addEventListener('animationend',()=>el.remove());document.body.appendChild(el)},Math.random()*span)}
   let blown=false;
   $('cake').addEventListener('click',()=>{
