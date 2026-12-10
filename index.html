@@ -77,12 +77,26 @@ button{font:inherit;color:inherit}
 @keyframes smoke{0%{opacity:.8;transform:none}100%{opacity:0;transform:translate(-10px,-70px) scale(3.2)}}
 .knife{position:absolute;left:50%;top:-95%;width:44px;margin-left:-22px;opacity:0;z-index:2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 .cut .knife{animation:knife 1s ease-in-out forwards}
+.queen{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .6s}
+.queen .qimg{width:min(250px,64vw);aspect-ratio:3/4;border-radius:125px 125px 18px 18px;background:#fff center 22%/cover;border:5px solid #eef0f3;box-shadow:0 0 0 3px #9aa1aa,0 22px 44px rgba(0,0,0,.5);transform:perspective(700px) rotateY(95deg)}
+.queen .crown{font-size:46px;line-height:1;margin-bottom:-22px;z-index:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));transform:translateY(-30px);opacity:0}
+.queen figcaption{display:grid;justify-items:center;gap:2px;font:400 clamp(40px,11vw,56px)/1.05 'Great Vibes',cursive;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.5);opacity:0}
+.queen figcaption span{font-size:30px;font-family:system-ui}
+.cbox,.cake h2{transition:opacity .5s}
+.queenon .cbox,.queenon h2{opacity:0}
+.queenon .queen{opacity:1}
+.queenon .qimg{animation:qflip 1.1s cubic-bezier(.2,.8,.3,1.2) forwards}
+.queenon .crown{animation:crown .7s 1s cubic-bezier(.3,1.6,.5,1) forwards}
+.queenon figcaption{animation:pop .8s 1.3s forwards}
+@keyframes qflip{to{transform:perspective(700px) rotateY(0)}}
+@keyframes crown{to{transform:none;opacity:1}}
 @keyframes knife{0%{opacity:0;transform:translateY(-40px)}25%{opacity:1;transform:translateY(0)}70%{opacity:1;transform:translateY(105%)}100%{opacity:0;transform:translateY(105%)}}
 </style>
 <section class="cake" id="cake" role="button" aria-label="Souffler les bougies">
   <h2 id="cakemsg">Souffle tes 25 bougies 🎂</h2>
   <div class="cbox" id="cbox"><svg class="knife" viewBox="0 0 40 200" aria-hidden="true"><defs><linearGradient id="kb" x1="0" x2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#c3c8ce"/><stop offset="1" stop-color="#8b9199"/></linearGradient></defs><rect x="12" y="0" width="16" height="62" rx="6" fill="#3b2416"/><rect x="9" y="60" width="22" height="8" rx="3" fill="#9aa1aa"/><path d="M11 68H29V170Q29 196 20 200Q11 196 11 170Z" fill="url(#kb)"/></svg></div>
   <p class="hint">Touche une fois pour souffler 🕯️</p>
+  <figure class="queen" aria-hidden="true"><span class="crown">👑</span><div class="qimg"></div><figcaption>Happy birthday Maharani<span>🎂🙈👸🏽</span></figcaption></figure>
 </section>
 
 <style>
@@ -240,6 +254,7 @@ button{font:inherit;color:inherit}
       $('lock').classList.add('gone');setTimeout(()=>$('lock').remove(),500);
       buildCake();
       load('p1','image/jpeg').then(u=>{document.querySelector('.env .peek').style.backgroundImage='url('+u+')'});
+      load('p2','image/jpeg').then(u=>{document.querySelector('.qimg').style.backgroundImage='url('+u+')'});
       load('m1','audio/mpeg').then(u=>{bgm.src=u;if(started)playBgm()});
       load('v1','video/mp4');load('v2','video/mp4');
     }catch(x){
@@ -264,8 +279,9 @@ button{font:inherit;color:inherit}
     const c=$('cake');c.classList.add('blown');c.querySelector('.hint').style.visibility='hidden';
     setTimeout(()=>c.classList.add('cut'),900);
     setTimeout(()=>{c.classList.add('split');$('cakemsg').textContent='Joyeux 25 ans 🎉🩶';rain('conf',70,1200)},1800);
-    setTimeout(()=>{c.classList.add('gone');intro.classList.remove('wait')},3800);
-    setTimeout(()=>c.remove(),4500);
+    setTimeout(()=>{c.classList.add('queenon');rain('conf',50,1500)},3300);
+    setTimeout(()=>{c.classList.add('gone');intro.classList.remove('wait')},8300);
+    setTimeout(()=>c.remove(),9000);
   });
   $('go').addEventListener('click',()=>{
     playBgm();mute.classList.add('on');
