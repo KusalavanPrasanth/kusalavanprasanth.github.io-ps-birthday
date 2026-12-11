@@ -272,8 +272,8 @@ button{font:inherit;color:inherit}
       $('play2').addEventListener('click',()=>playVideo('v2'));$('eyesbtn').addEventListener('click',closeEyes);prepType($('body'));
       $('lock').classList.add('gone');setTimeout(()=>$('lock').remove(),500);
       buildCake();
-      load('p1','image/jpeg').then(u=>{document.querySelector('.env .peek').style.backgroundImage='url('+u+')'});
-      load('p2','image/jpeg').then(u=>{document.querySelector('.qimg').style.backgroundImage='url('+u+')'});
+      load('p1','image/jpeg').then(u=>{document.querySelector('.env .peek').style.backgroundImage='url("'+u+'")'});
+      load('p2','image/jpeg').then(u=>{document.querySelector('.qimg').style.backgroundImage='url("'+u+'")'});
       load('m1','audio/mpeg').then(u=>{bgm.src=u;if(started)playBgm()});
       load('v1','video/mp4');load('v2','video/mp4');
     }catch(x){
@@ -285,7 +285,7 @@ button{font:inherit;color:inherit}
   const hearts=['🩶','🤍','🩶','✨','🩶','🤍'];
   for(let i=0;i<16;i++){const h=document.createElement('span');h.className='floaty';h.textContent=hearts[i%hearts.length];h.style.left=Math.random()*100+'%';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(-Math.random()*10)+'s';h.style.fontSize=(14+Math.random()*20)+'px';intro.appendChild(h)}
   let muted=false,started=false;
-  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin').then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
+  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=12cfd6ef52',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
   const playBgm=()=>{started=true;if(!muted&&bgm.src){bgm.volume=.6;bgm.play().catch(()=>{})}};
 
   const CAKE=(ST)=>{
