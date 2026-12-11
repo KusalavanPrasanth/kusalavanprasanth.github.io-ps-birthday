@@ -88,12 +88,12 @@ button{font:inherit;color:inherit}
 
 <style>
 .sky{position:fixed;inset:0;z-index:9;display:none;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 30%,#1a0a14 0,#05020a 70%);color:#e9dfe6;overflow:hidden}
-.sky.on{display:grid}.sky.out{animation:fade .8s forwards}
+.sky.on{display:grid}.sky.out{animation:fade 1.3s forwards}
 .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.15}}
-.sky p{margin:0;font:400 15px/1.6 Nunito,sans-serif;letter-spacing:.06em;opacity:0;transform:translateY(6px);transition:opacity .7s,transform .7s}
+.sky p{margin:0;font:400 15px/1.6 Nunito,sans-serif;letter-spacing:.06em;opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
 .sky p.in{opacity:.85;transform:none}
-.sky h2{margin:18px 0 0;font:400 clamp(40px,11vw,60px)/1.05 'Great Vibes',cursive;background:linear-gradient(90deg,#b8862b,#ffe9a8,#d4a63c,#fff3c4,#b8862b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:scale(.9);transition:opacity 1s,transform 1s;animation:shine 3s linear infinite}
+.sky h2{margin:18px 0 0;font:400 clamp(40px,11vw,60px)/1.05 'Great Vibes',cursive;background:linear-gradient(90deg,#b8862b,#ffe9a8,#d4a63c,#fff3c4,#b8862b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:scale(.9);transition:opacity 2s,transform 2s;animation:shine 3s linear infinite}
 .sky h2.in{opacity:1;transform:none}
 @keyframes shine{to{background-position:200% 0}}
 </style>
@@ -402,7 +402,7 @@ button{font:inherit;color:inherit}
   const hearts=['🩶','🤍','🩶','✨','🩶','🤍'];
   for(let i=0;i<16;i++){const h=document.createElement('span');h.className='floaty';h.textContent=hearts[i%hearts.length];h.style.left=Math.random()*100+'%';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(-Math.random()*10)+'s';h.style.fontSize=(14+Math.random()*20)+'px';intro.appendChild(h)}
   let muted=false,started=false;
-  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=eacdeb9064',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
+  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=fd95fd1fef',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
   const playBgm=()=>{started=true;if(!muted&&bgm.src){bgm.volume=.6;bgm.play().catch(()=>{})}};
 
   const CAKE=(ST)=>{
@@ -483,9 +483,9 @@ button{font:inherit;color:inherit}
   function playSky(){
     const sky=$('sky');for(let i=0;i<90;i++){const st=document.createElement('i');st.className='star';st.style.left=Math.random()*100+'%';st.style.top=Math.random()*100+'%';st.style.animationDelay=(-Math.random()*2.4)+'s';const z=Math.random()<.2?3:2;st.style.width=st.style.height=z+'px';sky.appendChild(st)}
     sky.classList.add('on');const ps=sky.querySelectorAll('p');
-    ps.forEach((p,i)=>setTimeout(()=>p.classList.add('in'),500+i*1000));
-    setTimeout(()=>sky.querySelector('h2').classList.add('in'),4600);
-    setTimeout(()=>sky.classList.add('out'),7200);setTimeout(()=>sky.remove(),8000);
+    ps.forEach((p,i)=>setTimeout(()=>p.classList.add('in'),900+i*2300));
+    setTimeout(()=>sky.querySelector('h2').classList.add('in'),10400);
+    setTimeout(()=>sky.classList.add('out'),15000);setTimeout(()=>sky.remove(),16300);
   }
   $('go').addEventListener('click',()=>{
     playBgm();mute.classList.add('on');
