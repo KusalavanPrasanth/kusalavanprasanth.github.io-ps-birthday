@@ -77,7 +77,7 @@ button{font:inherit;color:inherit}
 <ellipse cx="66" cy="79" rx="6.5" ry="3.6" fill="#ff8fa3" stroke="none" opacity=".75"/><ellipse cx="108" cy="76" rx="6.5" ry="3.6" fill="#ff8fa3" stroke="none" opacity=".75"/>
 </g><ellipse cx="122" cy="106" rx="22" ry="9" fill="#2b2b2b" transform="rotate(-18 122 106)"/></g>
 <g fill="#d5d9de"><path class="ph" d="M118 34c-4-3-7-5-7-8a3.5 3.5 0 0 1 7-1a3.5 3.5 0 0 1 7 1c0 3-3 5-7 8z"/><path class="ph p2" fill="#c9ced4" d="M108 30c-3-2.5-5.5-4-5.5-6.5a2.8 2.8 0 0 1 5.5-.8a2.8 2.8 0 0 1 5.5.8c0 2.5-2.5 4-5.5 6.5z"/><path class="ph p3" fill="#9aa1aa" d="M129 30c-3-2.5-5.5-4-5.5-6.5a2.8 2.8 0 0 1 5.5-.8a2.8 2.8 0 0 1 5.5.8c0 2.5-2.5 4-5.5 6.5z"/></g>
-</svg>
+<g class="ntag"><rect x="49" y="116" width="58" height="17" rx="8.5" fill="#fff" stroke="#e11d48" stroke-width="1.5"/><text x="78" y="129" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="14" fill="#be123c">Prasanth</text></g><g class="ntag"><rect x="137" y="120" width="50" height="17" rx="8.5" fill="#fff" stroke="#e11d48" stroke-width="1.5"/><text x="162" y="133" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="14" fill="#be123c">Sajee</text></g></svg>
     <h1>Secret code 🤫</h1>
     <p>Clue: a very special day 🩶</p>
     <input id="pin" type="password" inputmode="numeric" maxlength="8" aria-label="Secret code" required>
@@ -91,17 +91,17 @@ button{font:inherit;color:inherit}
 .sky.on{display:grid}.sky.out{animation:fade 1.3s forwards}
 .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.15}}
-.sky p{margin:0;font:400 15px/1.6 Nunito,sans-serif;letter-spacing:.06em;opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
+.sky p{margin:0;max-width:30ch;font:400 16px/1.6 Nunito,sans-serif;letter-spacing:.06em;opacity:0;transform:translateY(8px);transition:opacity 1.6s,transform 1.6s}
 .sky p.in{opacity:.85;transform:none}
 .sky h2{margin:18px 0 0;font:400 clamp(40px,11vw,60px)/1.05 'Great Vibes',cursive;background:linear-gradient(90deg,#b8862b,#ffe9a8,#d4a63c,#fff3c4,#b8862b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:scale(.9);transition:opacity 2s,transform 2s;animation:shine 3s linear infinite}
 .sky h2.in{opacity:1;transform:none}
 @keyframes shine{to{background-position:200% 0}}
 </style>
 <section class="sky" id="sky" aria-live="polite">
-  <p>Romba special aana oruthar vanthutaanga…</p>
-  <p>Memories ellam load aagudhu…</p>
-  <p>Ella sirippaiyum onna serkurom…</p>
-  <p>Surprises ready aagudhu…</p>
+  <p>Romba special aana my Pondattiku hehe…</p>
+  <p>Konjam konjam memories ellam varum…</p>
+  <p>Konjam surprise irruku, maybe athu ungaluku surprise ah illama kuda irrukalam hahahah…</p>
+  <p>Umma, i hope ungaluku ithu pudikum endu 🩶</p>
   <h2>Happy Birthday, Princess 👑</h2>
 </section>
 <style>
@@ -206,6 +206,15 @@ button{font:inherit;color:inherit}
 .env.open .flap{transform:rotateX(180deg);z-index:0}
 .env.open .seal{opacity:0}
 .env.open .peek{transform:translateY(-78%)}
+.wp{position:absolute;bottom:-16%;width:31%;height:auto;z-index:6;opacity:0;transition:transform 1.6s cubic-bezier(.3,.7,.3,1),opacity .4s;pointer-events:none}
+.wl{left:-4%;transform:translateX(-120vw)}.wr{right:-4%;transform:translateX(120vw)}
+.env.come .wp{opacity:1;transform:none;animation:waddle .35s ease-in-out 5 alternate}
+@keyframes waddle{from{rotate:-6deg}to{rotate:6deg}}
+.wp .arm{transform-box:fill-box;transform-origin:50% 8%;rotate:-15deg;transition:rotate .6s cubic-bezier(.3,1.4,.5,1)}
+.env.reach .wp .arm{rotate:-140deg}
+.env.cheer .wp{animation:hop .5s ease-in-out 4 alternate}
+@keyframes hop{to{translate:0 -14px}}
+.env.bye .wp{opacity:0;transition:opacity .8s}
 .pk{margin-bottom:6px;padding:2px 14px;border-radius:999px;background:rgba(255,247,248,.92);color:#e11d48}
 .env{width:min(360px,88vw)!important;margin-top:120px!important}
 .letter{display:none;width:min(640px,100%);background:var(--paper);border-radius:6px;padding:clamp(28px,6vw,56px) clamp(22px,6vw,56px);box-shadow:0 24px 50px rgba(120,10,30,.25)}
@@ -222,6 +231,29 @@ button{font:inherit;color:inherit}
 </style>
 <main class="stage" id="stage">
   <div class="env" id="env" aria-hidden="true">
+    <svg class="wp wl" viewBox="0 0 112 142" aria-hidden="true"><g stroke="#2b2b2b" stroke-width="2.5" stroke-linecap="round">
+<ellipse cx="40" cy="132" rx="10" ry="7" fill="#2b2b2b"/><ellipse cx="72" cy="132" rx="10" ry="7" fill="#2b2b2b"/>
+<ellipse cx="56" cy="104" rx="30" ry="28" fill="#fff"/>
+<ellipse class="arm" cx="84" cy="108" rx="8" ry="18" fill="#2b2b2b"/>
+<ellipse cx="26" cy="100" rx="8" ry="17" fill="#2b2b2b" transform="rotate(-25 26 100)"/>
+<circle cx="32" cy="22" r="10" fill="#2b2b2b"/><circle cx="80" cy="22" r="10" fill="#2b2b2b"/>
+<circle cx="56" cy="50" r="31" fill="#fff"/>
+<ellipse cx="44" cy="50" rx="9" ry="11" fill="#2b2b2b" transform="rotate(-25 44 50)"/><ellipse cx="68" cy="50" rx="9" ry="11" fill="#2b2b2b" transform="rotate(25 68 50)"/>
+<path d="M40 51q4.5-5 9 0M63 51q4.5-5 9 0" stroke="#fff" stroke-width="2.4" fill="none"/>
+<ellipse cx="56" cy="62" rx="4" ry="3" fill="#2b2b2b" stroke="none"/><path d="M52 67q4 4 8 0" stroke-width="2" fill="none"/>
+<ellipse cx="36" cy="63" rx="6" ry="3.4" fill="#ff8fa3" stroke="none" opacity=".75"/><ellipse cx="76" cy="63" rx="6" ry="3.4" fill="#ff8fa3" stroke="none" opacity=".75"/>
+</g><g class="ntag"><rect x="27" y="98" width="58" height="17" rx="8.5" fill="#fff" stroke="#e11d48" stroke-width="1.5"/><text x="56" y="111" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="14" fill="#be123c">Prasanth</text></g></svg><svg class="wp wr" viewBox="0 0 112 142" aria-hidden="true"><g transform="translate(112,0) scale(-1,1)"><g stroke="#2b2b2b" stroke-width="2.5" stroke-linecap="round">
+<ellipse cx="40" cy="132" rx="10" ry="7" fill="#2b2b2b"/><ellipse cx="72" cy="132" rx="10" ry="7" fill="#2b2b2b"/>
+<ellipse cx="56" cy="104" rx="30" ry="28" fill="#fff"/>
+<ellipse class="arm" cx="84" cy="108" rx="8" ry="18" fill="#2b2b2b"/>
+<ellipse cx="26" cy="100" rx="8" ry="17" fill="#2b2b2b" transform="rotate(-25 26 100)"/>
+<circle cx="32" cy="22" r="10" fill="#2b2b2b"/><circle cx="80" cy="22" r="10" fill="#2b2b2b"/>
+<circle cx="56" cy="50" r="31" fill="#fff"/>
+<ellipse cx="44" cy="50" rx="9" ry="11" fill="#2b2b2b" transform="rotate(-25 44 50)"/><ellipse cx="68" cy="50" rx="9" ry="11" fill="#2b2b2b" transform="rotate(25 68 50)"/>
+<path d="M40 51q4.5-5 9 0M63 51q4.5-5 9 0" stroke="#fff" stroke-width="2.4" fill="none"/>
+<ellipse cx="56" cy="62" rx="4" ry="3" fill="#2b2b2b" stroke="none"/><path d="M52 67q4 4 8 0" stroke-width="2" fill="none"/>
+<ellipse cx="36" cy="63" rx="6" ry="3.4" fill="#ff8fa3" stroke="none" opacity=".75"/><ellipse cx="76" cy="63" rx="6" ry="3.4" fill="#ff8fa3" stroke="none" opacity=".75"/>
+</g></g><path d="M28 14l-9-7v14zM36 14l9-7v14z" fill="#e11d48"/><circle cx="32" cy="14" r="3.6" fill="#be123c"/><g class="ntag"><rect x="31" y="98" width="50" height="17" rx="8.5" fill="#fff" stroke="#e11d48" stroke-width="1.5"/><text x="56" y="111" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="14" fill="#be123c">Sajee</text></g></svg>
     <div class="back"></div>
     <div class="peek"><span class="pk">P <span class="gh"></span> S</span></div>
     <div class="front"></div>
@@ -383,6 +415,7 @@ button{font:inherit;color:inherit}
   const form=$('lockform'),pin=$('pin'),err=$('err'),btn=$('unlock');
   form.addEventListener('submit',async e=>{
     e.preventDefault();btn.disabled=true;btn.textContent='…';err.textContent='';
+    try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(x){}
     try{
       $('body').innerHTML=await decrypt(pin.value.trim());
       $('play').addEventListener('click',()=>playVideo('v1'));
@@ -402,7 +435,7 @@ button{font:inherit;color:inherit}
   const hearts=['🩶','🤍','🩶','✨','🩶','🤍'];
   for(let i=0;i<16;i++){const h=document.createElement('span');h.className='floaty';h.textContent=hearts[i%hearts.length];h.style.left=Math.random()*100+'%';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(-Math.random()*10)+'s';h.style.fontSize=(14+Math.random()*20)+'px';intro.appendChild(h)}
   let muted=false,started=false;
-  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=fd95fd1fef',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
+  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=c4a0d23f27',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
   const playBgm=()=>{started=true;if(!muted&&bgm.src){bgm.volume=.6;bgm.play().catch(()=>{})}};
 
   const CAKE=(ST)=>{
@@ -427,7 +460,7 @@ button{font:inherit;color:inherit}
   $('cake').addEventListener('click',()=>{
     if(blown||!$('cbox').children.length)return;blown=true;
     playBgm();mute.classList.add('on');
-    const c=$('cake');c.classList.add('blown');c.querySelector('.hint').style.visibility='hidden';
+    stopHB();const c=$('cake');c.classList.add('blown');c.querySelector('.hint').style.visibility='hidden';
     setTimeout(()=>c.classList.add('cut'),900);
     setTimeout(()=>{c.classList.add('split');$('cakemsg').textContent='Ungalukku 25 vayasu aachu 🎉🩶';rain('conf',70,1200)},1800);
     setTimeout(()=>{c.classList.add('queenon');rain('conf',50,1500)},3300);
@@ -460,7 +493,7 @@ button{font:inherit;color:inherit}
   $('eclose').addEventListener('click',()=>$('eyes').classList.remove('on'));
 
   const getMem=(f,type)=>load(f.replace(/\.\w+$/,''),type);
-  const PH=[['g1.jpg','Neengalum naanum, eppovume 🩶'],['g2.jpg','Little moments, big memories ✨'],['g3.jpg','En favourite place : unga kaikulla'],['g4.jpg','Ciao world, naanga onna irukom 😘'],['g5.jpg','En Maharani-ku oru rose 🌹'],['g6.jpg','Namma rendu perum mattum 🩶'],['g7.jpg','En favourite smile, unga smile thaan'],['g8.jpg','Ulagathulaye best hug 🤗'],['g9.jpg','Nethiyoda nethi, manasoda manasu'],['g10.jpg','Team P & S 💪']];
+  const PH=[['g1.jpg','Neengalum naanum, eppovume 🩶'],['g2.jpg','Little moments, big memories ✨'],['g3.jpg','My favourite umma position haha 😘'],['g4.jpg','Ciao world, namma eppavum eppadiyey irrukanum 😘'],['g5.jpg','En Maharani-ku oru rose 🌹'],['g6.jpg','Namma rendu perum mattum 🩶'],['g7.jpg','En favourite smile, unga smile thaan'],['g8.jpg','Ulagathulaye best hug 🤗'],['g9.jpg','Nethiyoda nethi, manasoda manasu'],['g10.jpg','Team P & S 💪']];
   const BAL=[0,2,3,4,5,8],ICON=['🩶','🎀','✨','🌹','👑','💌'];
   const memURL={};
   function loadMem(){PH.forEach(([f])=>getMem(f,'image/jpeg').then(u=>{memURL[f]=u;document.querySelectorAll('img[data-m="'+f+'"]').forEach(i=>i.src=u)}));['mp1.jpg','mp2.jpg','mp3.jpg'].forEach(f=>getMem(f,'image/jpeg').then(u=>document.querySelectorAll('img[data-m="'+f+'"]').forEach(i=>i.src=u)))}
@@ -480,18 +513,34 @@ button{font:inherit;color:inherit}
     $('vids').innerHTML=VID.map(([v,p,l],i)=>'<button class="vcard" data-i="'+i+'"><img data-m="'+p+'" alt=""><span>'+l+'</span></button>').join('');
     $('vids').addEventListener('click',e=>{const b=e.target.closest('.vcard');if(!b)return;bgm.pause();modal.classList.add('on');getMem(VID[+b.dataset.i][0],'video/mp4').then(u=>{if(vid.src!==u)vid.src=u;vid.currentTime=0;vid.play().catch(()=>{})})});
   }
+  let hbTimer=null,hbOn=false;
+  function happyBirthday(){
+    if(!actx||hbOn)return;hbOn=true;
+    const N={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+    const song=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
+    const beat=.5;
+    const loop=()=>{if(!hbOn)return;let t=actx.currentTime+.1;
+      song.forEach(([n,b])=>{[1,2,3].forEach((h,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?'sine':'triangle';o.frequency.value=N[n]*h;const v=[.16,.05,.025][i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.5,b*beat*1.6));o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+b*beat*1.7)});t+=b*beat});
+      hbTimer=setTimeout(loop,(song.reduce((a,x)=>a+x[1],0)*beat+1.2)*1000)};
+    loop();
+  }
+  const stopHB=()=>{hbOn=false;clearTimeout(hbTimer)};
   function playSky(){
     const sky=$('sky');for(let i=0;i<90;i++){const st=document.createElement('i');st.className='star';st.style.left=Math.random()*100+'%';st.style.top=Math.random()*100+'%';st.style.animationDelay=(-Math.random()*2.4)+'s';const z=Math.random()<.2?3:2;st.style.width=st.style.height=z+'px';sky.appendChild(st)}
     sky.classList.add('on');const ps=sky.querySelectorAll('p');
     ps.forEach((p,i)=>setTimeout(()=>p.classList.add('in'),900+i*2300));
     setTimeout(()=>sky.querySelector('h2').classList.add('in'),10400);
-    setTimeout(()=>sky.classList.add('out'),15000);setTimeout(()=>sky.remove(),16300);
+    setTimeout(()=>sky.classList.add('out'),15000);setTimeout(()=>{sky.remove();happyBirthday()},16300);
   }
   $('go').addEventListener('click',()=>{
     playBgm();mute.classList.add('on');
     intro.classList.add('leave');
-    setTimeout(()=>{env.classList.add('open');rain('rose',40,9000)},900);
-    setTimeout(()=>{stage.classList.add('read');window.scrollTo(0,0);setTimeout(runType,900)},5200);
+    setTimeout(()=>env.classList.add('come'),900);
+    setTimeout(()=>env.classList.add('reach'),2600);
+    setTimeout(()=>{env.classList.add('open');rain('rose',40,9000)},3200);
+    setTimeout(()=>env.classList.add('cheer'),3900);
+    setTimeout(()=>env.classList.add('bye'),6600);
+    setTimeout(()=>{stage.classList.add('read');window.scrollTo(0,0);setTimeout(runType,900)},7400);
   });
   mute.addEventListener('click',()=>{muted=!muted;mute.textContent=muted?'🔇':'🔊';mute.setAttribute('aria-label',muted?'Music on':'Music off');muted?bgm.pause():playBgm()});
   function playVideo(n){bgm.pause();modal.classList.add('on');const go=u=>{if(vid.src!==u)vid.src=u;vid.currentTime=0;vid.play().catch(()=>{})};ready[n]?go(ready[n]):load(n,'video/mp4').then(go)}
