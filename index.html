@@ -100,7 +100,7 @@ button{font:inherit;color:inherit}
 <section class="sky" id="sky" aria-live="polite">
   <p>Romba special aana my Pondattiku hehe…</p>
   <p>Konjam konjam memories ellam varum…</p>
-  <p>Konjam surprise irruku, maybe athu ungaluku surprise ah illama kuda irrukalam hahahah…</p>
+  <p>One surprise irruku, maybe athu ungaluku surprise ah illama kuda irrukalam hahahah…</p>
   <p>Umma, i hope ungaluku ithu pudikum endu 🩶</p>
   <h2>Happy Birthday, Princess 👑</h2>
 </section>
@@ -334,6 +334,7 @@ button{font:inherit;color:inherit}
       <h3>Life is better together</h3>
       <figure class="finf"><img data-m="g2.jpg" alt="Namma rendu perum, stickers-oda"><figcaption>Love you more 🩶<br><span>P <span class="gh"></span> S</span></figcaption></figure>
       <p class="sub">Happy birthday en Sotta, en Maharani, en everything 🩶</p>
+      <p class="eyesp"><button class="click" id="eyesbtn">Inga click panni 15 sec kannai moodunga 🙈</button></p>
     </div>
   </section>
 </main>
@@ -397,7 +398,7 @@ button{font:inherit;color:inherit}
   async function runType(){
     typing=true;skip.classList.add('on');
     for(const st of steps){
-      if(st.el){st.el.classList.remove('hid');st.el.classList.add('show');if(!skipAll)await wait(350);continue}
+      if(st.el){st.el.classList.remove('hid');st.el.classList.add('show');if(!skipAll)await wait(350);if(!skipAll&&(st.el.id==='play'||st.el.id==='play2')){st.el.parentNode.insertBefore(caret,st.el.nextSibling);await new Promise(r=>{waitVid=r})}continue}
       st.t.parentNode.insertBefore(caret,st.t.nextSibling);
       for(const ch of st.parts){
         if(skipAll){st.t.data=st.parts.join('');break}
@@ -408,8 +409,9 @@ button{font:inherit;color:inherit}
     }
     caret.remove();typing=false;skip.classList.remove('on');stage.classList.add('memon');
   }
-  const skip=$('skip');skip.addEventListener('click',()=>{skipAll=true});
-  const ENC={"salt": "i07SfdYWKNekkYJvV/pOyA==", "iv": "HqYnBlb3b86WV9EE", "ct": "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", "iter": 600000};
+  let waitVid=null;
+  const skip=$('skip');skip.addEventListener('click',()=>{skipAll=true;if(waitVid){waitVid();waitVid=null}});
+  const ENC={"salt": "+0OqnwpSSK8pzTdf1VRVvg==", "iv": "6+Lu1pOi0acZaoQE", "ct": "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", "iter": 600000};
   const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   let KEY;const files={},ready={};
   const decrypt=async pin=>{
@@ -441,7 +443,7 @@ button{font:inherit;color:inherit}
   const hearts=['🩶','🤍','🩶','✨','🩶','🤍'];
   for(let i=0;i<16;i++){const h=document.createElement('span');h.className='floaty';h.textContent=hearts[i%hearts.length];h.style.left=Math.random()*100+'%';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(-Math.random()*10)+'s';h.style.fontSize=(14+Math.random()*20)+'px';intro.appendChild(h)}
   let curHB=false,muted=false,started=false;
-  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=7deb1901e7',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
+  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=75851a4b43',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
   const playBgm=()=>{started=true;if(!muted&&bgm.src){bgm.volume=.6;bgm.play().catch(()=>{})}};
 
   const CAKE=(ST)=>{
@@ -553,7 +555,7 @@ button{font:inherit;color:inherit}
   });
   mute.addEventListener('click',()=>{muted=!muted;mute.textContent=muted?'🔇':'🔊';mute.setAttribute('aria-label',muted?'Music on':'Music off');if(muted){bgm.pause();$('hb').pause()}else if(curHB)$('hb').play().catch(()=>{});else playBgm()});
   function playVideo(n){bgm.pause();modal.classList.add('on');const go=u=>{if(vid.src!==u)vid.src=u;vid.currentTime=0;vid.play().catch(()=>{})};ready[n]?go(ready[n]):load(n,'video/mp4').then(go)}
-  const shut=()=>{vid.pause();modal.classList.remove('on');playBgm()};
+  const shut=()=>{vid.pause();modal.classList.remove('on');playBgm();if(waitVid){const r=waitVid;waitVid=null;setTimeout(r,600)}};
   $('close').addEventListener('click',shut);
   modal.addEventListener('click',e=>{if(e.target===modal)shut()});
   vid.addEventListener('ended',shut);
