@@ -131,6 +131,10 @@ button{font:inherit;color:inherit}
 .blown .sm{animation:smoke 1.6s ease-out forwards}
 .knife{position:absolute;left:60%;top:-60%;width:46px;margin-left:-23px;opacity:0;z-index:2;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 .cut .knife{animation:knife 1s ease-in-out forwards}
+.kit{position:absolute;inset:0;z-index:3;display:none;place-items:center;background:#000}
+.kit.on{display:grid;animation:pop .5s}
+.kit video{width:100%;height:100%;object-fit:contain}
+.kskip{position:absolute;bottom:22px;right:18px;min-height:44px;padding:6px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.9);color:#5a0a1c;font:600 15px Nunito,sans-serif;cursor:pointer}
 .queen{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .6s}
 .queen .qimg{width:min(250px,64vw);aspect-ratio:3/4;border-radius:125px 125px 18px 18px;background:#fff center 22%/cover;border:5px solid #eef0f3;box-shadow:0 0 0 3px #9aa1aa,0 22px 44px rgba(0,0,0,.5);transform:perspective(700px) rotateY(95deg)}
 .queen .crown{font-size:46px;line-height:1;margin-bottom:-22px;z-index:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));transform:translateY(-30px);opacity:0}
@@ -150,6 +154,7 @@ button{font:inherit;color:inherit}
   <h2 id="cakemsg">Unga 25 candles-ayum oothunga 🎂</h2>
   <div class="cbox" id="cbox"><svg class="knife" viewBox="0 0 44 240" aria-hidden="true"><defs><linearGradient id="kb" x1="0" x2="1"><stop offset="0" stop-color="#9aa1aa"/><stop offset=".35" stop-color="#f7f8fa"/><stop offset=".55" stop-color="#d5d9de"/><stop offset="1" stop-color="#7d838b"/></linearGradient><linearGradient id="kh" x1="0" x2="1"><stop offset="0" stop-color="#0d0d0f"/><stop offset=".4" stop-color="#3a3a40"/><stop offset="1" stop-color="#111"/></linearGradient></defs><rect x="11" y="0" width="22" height="80" rx="8" fill="url(#kh)"/><circle cx="22" cy="18" r="3" fill="#c3c8ce"/><circle cx="22" cy="40" r="3" fill="#c3c8ce"/><circle cx="22" cy="62" r="3" fill="#c3c8ce"/><rect x="9" y="78" width="26" height="10" rx="3" fill="url(#kb)"/><path d="M11 88H33V196Q33 228 14 238Q11 226 11 196Z" fill="url(#kb)"/><path d="M27 92V200" stroke="#fff" stroke-width="1.5" opacity=".7"/></svg></div>
   <p class="hint">Oru thadava touch panni oothunga 🕯️</p>
+  <div class="kit" id="kit"><video id="kv" src="kitty.mp4" playsinline preload="auto"></video><button class="kskip" id="kskip">Skip ⏩</button></div>
   <figure class="queen" aria-hidden="true"><span class="crown">👑</span><div class="qimg"></div><figcaption>Happy birthday Maharani<span>🎂🙈👸🏽</span></figcaption></figure>
 </section>
 
@@ -436,7 +441,7 @@ button{font:inherit;color:inherit}
   const hearts=['🩶','🤍','🩶','✨','🩶','🤍'];
   for(let i=0;i<16;i++){const h=document.createElement('span');h.className='floaty';h.textContent=hearts[i%hearts.length];h.style.left=Math.random()*100+'%';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(-Math.random()*10)+'s';h.style.fontSize=(14+Math.random()*20)+'px';intro.appendChild(h)}
   let curHB=false,muted=false,started=false;
-  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=30e4d4e442',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
+  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=852a9b82e2',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
   const playBgm=()=>{started=true;if(!muted&&bgm.src){bgm.volume=.6;bgm.play().catch(()=>{})}};
 
   const CAKE=(ST)=>{
@@ -460,13 +465,15 @@ button{font:inherit;color:inherit}
   let blown=false;
   $('cake').addEventListener('click',()=>{
     if(blown||!$('cbox').children.length)return;blown=true;
-    const hbA=$('hb');hbA.play().then(()=>{if(!curHB){hbA.pause();hbA.currentTime=0}}).catch(()=>{});mute.classList.add('on');
+    const hbA=$('hb'),kv=$('kv');hbA.play().then(()=>{if(!curHB){hbA.pause();hbA.currentTime=0}}).catch(()=>{});kv.play().then(()=>{if(!kitOn){kv.pause();kv.currentTime=0}}).catch(()=>{});mute.classList.add('on');let kitOn=false,after=false;
     stopHB();const c=$('cake');c.classList.add('blown');c.querySelector('.hint').style.visibility='hidden';
     setTimeout(()=>c.classList.add('cut'),900);
     setTimeout(()=>{c.classList.add('split');$('cakemsg').textContent='Ungalukku 25 vayasu aachu 🎉🩶';rain('conf',70,1200)},1800);
-    setTimeout(()=>{c.classList.add('queenon');rain('conf',50,1500);curHB=true;if(!muted){hbA.currentTime=0;hbA.volume=.85;hbA.play().catch(()=>{})}},3300);
-    setTimeout(()=>{c.classList.add('gone');intro.classList.remove('wait')},8300);
-    setTimeout(()=>c.remove(),9000);
+    const queen=()=>{if(after)return;after=true;kitOn=false;kv.pause();$('kit').classList.remove('on');
+      c.classList.add('queenon');rain('conf',50,1500);curHB=true;if(!muted){hbA.currentTime=0;hbA.volume=.85;hbA.play().catch(()=>{})}
+      setTimeout(()=>{c.classList.add('gone');intro.classList.remove('wait')},5000);setTimeout(()=>c.remove(),5700)};
+    setTimeout(()=>{kitOn=true;$('kit').classList.add('on');kv.currentTime=0;kv.muted=muted;kv.play().catch(()=>{kv.muted=true;kv.play().catch(queen)})},3200);
+    kv.addEventListener('ended',queen);$('kskip').addEventListener('click',e=>{e.stopPropagation();queen()});
   });
 
   let actx;
@@ -515,17 +522,18 @@ button{font:inherit;color:inherit}
     $('vids').addEventListener('click',e=>{const b=e.target.closest('.vcard');if(!b)return;bgm.pause();modal.classList.add('on');getMem(VID[+b.dataset.i][0],'video/mp4').then(u=>{if(vid.src!==u)vid.src=u;vid.currentTime=0;vid.play().catch(()=>{})})});
   }
   let hbTimer=null,hbOn=false;
+  let hbG=null;
   function happyBirthday(){
-    if(!actx||hbOn)return;hbOn=true;
+    if(!actx||hbOn)return;hbOn=true;hbG=actx.createGain();hbG.gain.value=1;hbG.connect(actx.destination);
     const N={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
     const song=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
     const beat=.5;
     const loop=()=>{if(!hbOn)return;let t=actx.currentTime+.1;
-      song.forEach(([n,b])=>{[1,2,3].forEach((h,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?'sine':'triangle';o.frequency.value=N[n]*h;const v=[.16,.05,.025][i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.5,b*beat*1.6));o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+b*beat*1.7)});t+=b*beat});
+      song.forEach(([n,b])=>{[1,2,3].forEach((h,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?'sine':'triangle';o.frequency.value=N[n]*h;const v=[.16,.05,.025][i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.5,b*beat*1.6));o.connect(g);g.connect(hbG);o.start(t);o.stop(t+b*beat*1.7)});t+=b*beat});
       hbTimer=setTimeout(loop,(song.reduce((a,x)=>a+x[1],0)*beat+1.2)*1000)};
     loop();
   }
-  const stopHB=()=>{hbOn=false;clearTimeout(hbTimer)};
+  const stopHB=()=>{hbOn=false;clearTimeout(hbTimer);if(hbG){try{hbG.gain.setTargetAtTime(0,actx.currentTime,.05);const g=hbG;setTimeout(()=>g.disconnect(),600)}catch(x){}hbG=null}};
   function playSky(){
     const sky=$('sky');for(let i=0;i<90;i++){const st=document.createElement('i');st.className='star';st.style.left=Math.random()*100+'%';st.style.top=Math.random()*100+'%';st.style.animationDelay=(-Math.random()*2.4)+'s';const z=Math.random()<.2?3:2;st.style.width=st.style.height=z+'px';sky.appendChild(st)}
     sky.classList.add('on');const ps=sky.querySelectorAll('p');
