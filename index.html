@@ -370,7 +370,6 @@ button{font:inherit;color:inherit}
 <button class="skip" id="skip">Ellathayum paarunga ⏩</button>
 <button class="mute" id="mute" aria-label="Music off">🔊</button>
 <audio id="bgm" loop preload="auto"></audio>
-<audio id="s1" src="s1.mp3" loop preload="auto"></audio>
 
 <script>
 {
@@ -436,7 +435,7 @@ button{font:inherit;color:inherit}
   const hearts=['🩶','🤍','🩶','✨','🩶','🤍'];
   for(let i=0;i<16;i++){const h=document.createElement('span');h.className='floaty';h.textContent=hearts[i%hearts.length];h.style.left=Math.random()*100+'%';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(-Math.random()*10)+'s';h.style.fontSize=(14+Math.random()*20)+'px';intro.appendChild(h)}
   let muted=false,started=false;
-  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=b2612a6429',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
+  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=3e3d75ec4c',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
   const playBgm=()=>{started=true;if(!muted&&bgm.src){bgm.volume=.6;bgm.play().catch(()=>{})}};
 
   const CAKE=(ST)=>{
@@ -460,7 +459,7 @@ button{font:inherit;color:inherit}
   let blown=false;
   $('cake').addEventListener('click',()=>{
     if(blown||!$('cbox').children.length)return;blown=true;
-    playS1();mute.classList.add('on');
+    playBgm();mute.classList.add('on');
     stopHB();const c=$('cake');c.classList.add('blown');c.querySelector('.hint').style.visibility='hidden';
     setTimeout(()=>c.classList.add('cut'),900);
     setTimeout(()=>{c.classList.add('split');$('cakemsg').textContent='Ungalukku 25 vayasu aachu 🎉🩶';rain('conf',70,1200)},1800);
@@ -534,7 +533,7 @@ button{font:inherit;color:inherit}
     setTimeout(()=>sky.classList.add('out'),15000);setTimeout(()=>{sky.remove();happyBirthday()},16300);
   }
   $('go').addEventListener('click',()=>{
-    fadeS1();playBgm();mute.classList.add('on');
+    playBgm();mute.classList.add('on');
     intro.classList.add('leave');
     setTimeout(()=>env.classList.add('come'),900);
     setTimeout(()=>env.classList.add('reach'),2600);
@@ -543,10 +542,7 @@ button{font:inherit;color:inherit}
     setTimeout(()=>env.classList.add('bye'),6600);
     setTimeout(()=>{stage.classList.add('read');window.scrollTo(0,0);setTimeout(runType,900)},7400);
   });
-  const s1=$('s1');let s1On=false;
-  function playS1(){s1On=true;if(!muted){s1.volume=.7;s1.play().catch(()=>{})}}
-  function fadeS1(){s1On=false;const f=setInterval(()=>{s1.volume=Math.max(0,s1.volume-.07);if(s1.volume<=.01){clearInterval(f);s1.pause()}},80)}
-  mute.addEventListener('click',()=>{muted=!muted;mute.textContent=muted?'🔇':'🔊';mute.setAttribute('aria-label',muted?'Music on':'Music off');if(muted){bgm.pause();s1.pause()}else if(s1On)playS1();else playBgm()});
+  mute.addEventListener('click',()=>{muted=!muted;mute.textContent=muted?'🔇':'🔊';mute.setAttribute('aria-label',muted?'Music on':'Music off');muted?bgm.pause():playBgm()});
   function playVideo(n){bgm.pause();modal.classList.add('on');const go=u=>{if(vid.src!==u)vid.src=u;vid.currentTime=0;vid.play().catch(()=>{})};ready[n]?go(ready[n]):load(n,'video/mp4').then(go)}
   const shut=()=>{vid.pause();modal.classList.remove('on');playBgm()};
   $('close').addEventListener('click',shut);
