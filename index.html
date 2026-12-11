@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2a0710">
 <title>Joyeux anniversaire my partner</title>
 <meta name="claude:search" content="A personal birthday greeting that opens with a 3D animated title and spinning heart, then an envelope whose flap opens in 3D to reveal a letter. Background music plays while reading, a link inside the letter plays a short video, and a picture closes the letter. Warm sand and brown tones with grey hearts, like an animated love letter or e-card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +15,8 @@
    PICTURE a spinning 3D heart, then the envelope, then the letter sheet
    COLOUR sand ground from the poster, deep brown ink, soft grey heart accent
    TYPE Caveat for greetings and signature, Nunito for the long text */
-:root{color-scheme:light dark;--bg:light-dark(#ffe4ea,#2a0710);--paper:light-dark(#fff7f8,#3d0c18);--ink:light-dark(#5a0a1c,#ffe4ea);--soft:light-dark(#9f4a5c,#f4a6b6);--red:#e11d48;--env:#e11d48;--env2:#be123c;--env3:#9f1239}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:light-dark(#ffe4ea,#2a0710);--paper:light-dark(#fff7f8,#3d0c18);--ink:light-dark(#5a0a1c,#ffe4ea);--soft:light-dark(#9f4a5c,#f4a6b6);--red:#e11d48;--env:#e11d48;--env2:#be123c;--env3:#9f1239}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:17px/1.7 Nunito,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit}
@@ -346,7 +348,7 @@ button{font:inherit;color:inherit}
 .modal video{max-width:100%;max-height:82svh;border-radius:10px;background:#000}
 .close,.mute{position:fixed;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .close{top:14px;right:14px}
-.hid{visibility:hidden;opacity:0}
+.hid{display:none!important}
 .show{animation:pop .6s forwards}
 .caret{display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-2px;background:var(--red);animation:blink .8s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -377,6 +379,7 @@ button{font:inherit;color:inherit}
 <button class="mute" id="mute" aria-label="Music off">🔊</button>
 <audio id="bgm" loop preload="auto"></audio>
 <audio id="hb" src="hb.mp3" loop preload="auto"></audio>
+<audio id="cnt" src="count.mp3" preload="auto"></audio>
 
 <script>
 {
@@ -443,7 +446,7 @@ button{font:inherit;color:inherit}
   const hearts=['🩶','🤍','🩶','✨','🩶','🤍'];
   for(let i=0;i<16;i++){const h=document.createElement('span');h.className='floaty';h.textContent=hearts[i%hearts.length];h.style.left=Math.random()*100+'%';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(-Math.random()*10)+'s';h.style.fontSize=(14+Math.random()*20)+'px';intro.appendChild(h)}
   let curHB=false,muted=false,started=false;
-  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=75851a4b43',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
+  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=989c50c364',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
   const playBgm=()=>{started=true;if(!muted&&bgm.src){bgm.volume=.6;bgm.play().catch(()=>{})}};
 
   const CAKE=(ST)=>{
@@ -488,15 +491,13 @@ button{font:inherit;color:inherit}
     try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(x){}
     const ov=$('eyes'),num=$('num'),prg=$('prg');
     ov.classList.add('on');$('et').textContent='Kannai moodunga… 🙈';$('eclose').hidden=true;
-    bgm.volume=.12;prg.style.transition='none';prg.style.strokeDashoffset=0;void prg.offsetWidth;prg.style.transition='';
+    const cnt=$('cnt');bgm.pause();cnt.currentTime=0;cnt.play().catch(()=>{});prg.style.transition='none';prg.style.strokeDashoffset=0;void prg.offsetWidth;prg.style.transition='';
     let n=15;
     const step=()=>{
       num.textContent=n;num.classList.remove('tick');void num.offsetWidth;num.classList.add('tick');
       prg.style.strokeDashoffset=339.3*(15-n)/15;
-      say(n===0?'zero':String(n));if(n>3)tone(880,.08,.08);else if(n>0)tone(1320,.12,.12);
       if(n>0){n--;setTimeout(step,1000);return}
-      tone(523,1,.25);setTimeout(()=>tone(659,1,.25),140);setTimeout(()=>tone(784,1.4,.25),280);setTimeout(()=>say('Open your eyes'),900);
-      setTimeout(()=>{num.textContent='🩶';$('et').textContent='Ippo kannai thirangga 🩶';$('eclose').hidden=false;rain('rose',45,3000);bgm.volume=.6;counting=false},400);
+      setTimeout(()=>{num.textContent='🩶';$('et').textContent='Ippo kannai thirangga 🩶';$('eclose').hidden=false;rain('rose',45,3000);counting=false;setTimeout(playBgm,3200)},600);
     };
     step();
   }
