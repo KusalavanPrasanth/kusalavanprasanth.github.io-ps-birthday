@@ -446,7 +446,7 @@ button{font:inherit;color:inherit}
   const hearts=['🩶','🤍','🩶','✨','🩶','🤍'];
   for(let i=0;i<16;i++){const h=document.createElement('span');h.className='floaty';h.textContent=hearts[i%hearts.length];h.style.left=Math.random()*100+'%';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(-Math.random()*10)+'s';h.style.fontSize=(14+Math.random()*20)+'px';intro.appendChild(h)}
   let curHB=false,muted=false,started=false;
-  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=989c50c364',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
+  function load(n,type){return files[n]||(files[n]=fetch(n+'.bin?v=7234924742',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}).then(pt=>ready[n]=URL.createObjectURL(new Blob([pt],{type}))))}
   const playBgm=()=>{started=true;if(!muted&&bgm.src){bgm.volume=.6;bgm.play().catch(()=>{})}};
 
   const CAKE=(ST)=>{
